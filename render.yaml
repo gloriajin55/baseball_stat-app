@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: tb-training-baseball
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: NODE_ENV=production npm start
+    healthCheckPath: /api/health
+    disk:
+      name: tb-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: OWNER_PASSCODE
+        sync: false
+      - key: OWNER_EMAIL
+        value: gloriajin55navercom@skuniv.ac.kr
+      - key: VITE_OWNER_EMAIL
+        value: gloriajin55navercom@skuniv.ac.kr
+      - key: VITE_FIREBASE_API_KEY
+        sync: false
+      - key: VITE_FIREBASE_AUTH_DOMAIN
+        sync: false
+      - key: VITE_FIREBASE_PROJECT_ID
+        sync: false
+      - key: VITE_FIREBASE_STORAGE_BUCKET
+        sync: false
+      - key: VITE_FIREBASE_MESSAGING_SENDER_ID
+        sync: false
+      - key: VITE_FIREBASE_APP_ID
+        sync: false

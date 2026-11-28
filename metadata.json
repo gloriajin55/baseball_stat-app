@@ -1,0 +1,6 @@
+{
+  "name": "Diamond IQ — 사회인 야구 스탯 & AI 훈련",
+  "description": "KBO 공식 야구 규칙 기반 사회인 야구 실시간 경기 기록, 개인 스탯 및 성장 과정 분석, Gemini AI 맞춤형 훈련 코칭, Google Sheets 랭킹 연동 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
